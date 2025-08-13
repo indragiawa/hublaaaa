@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kegiatan OSIS</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container mt-4">
+        <h1 class="mb-3 text-primary">📅 Kegiatan OSIS Hari Ini</h1>
+        <ul class="list-group mb-4">
+            {% for k in kegiatan_list %}
+                <li class="list-group-item">
+                    <strong>{{ k.nama }}</strong> - {{ k.tanggal.strftime('%d %B %Y') }}
+                </li>
+            {% else %}
+                <li class="list-group-item">Belum ada kegiatan.</li>
+            {% endfor %}
+        </ul>
+
+        <h2 class="text-success">🎓 Daftar Pelantikan OSIS Baru</h2>
+        <ul class="list-group">
+            {% for p in pelantikan_list %}
+                <li class="list-group-item">
+                    <strong>{{ p.nama }}</strong> - {{ p.tanggal.strftime('%d %B %Y') }}
+                </li>
+            {% else %}
+                <li class="list-group-item">Belum ada pelantikan.</li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>
+

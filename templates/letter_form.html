@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>{{ action }} Surat</h3>
+<form method="post">
+  {{ form.hidden_tag() }}
+  <div class="mb-3">
+    {{ form.letter_no.label }} {{ form.letter_no(class="form-control") }}
+  </div>
+  <div class="mb-3">
+    {{ form.subject.label }} {{ form.subject(class="form-control") }}
+  </div>
+  <div class="mb-3">
+    {{ form.type.label }} {{ form.type(class="form-select") }}
+  </div>
+  <div class="mb-3">
+    {{ form.date.label }} {{ form.date(class="form-control", placeholder="YYYY-MM-DD") }}
+  </div>
+  <div class="mb-3">
+    {{ form.notes.label }} {{ form.notes(class="form-control", rows="4") }}
+  </div>
+  <button class="btn btn-primary">{{ action }}</button>
+  <a href="{{ url_for('letters') }}" class="btn btn-secondary">Batal</a>
+</form>
+{% endblock %}
+

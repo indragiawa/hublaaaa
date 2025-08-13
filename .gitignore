@@ -1,0 +1,8 @@
+# Direktori virtual environment
+.venv
+
+# File database SQlite
+*.db
+
+# Direktori cache Python
+__pycache__/
